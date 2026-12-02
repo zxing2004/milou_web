@@ -37,6 +37,6 @@
 <meta name="twitter:image" content="{{ $ogAbs }}">
 <meta name="twitter:image:alt" content="{{ site.Params.seo.defaultOGAlt }}">
 
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="icon" href="{{ partial "url.html" "favicon.svg" }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ partial "url.html" "apple-touch-icon.png" }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ "index.xml" | absURL }}">

@@ -18,4 +18,4 @@ weight: 30
 
 ## 说明
 
-本页会随依赖与发布版本更新；如发现遗漏，请联系 hello@riceknow.com（待确认）。
+本页会随依赖与发布版本更新；如发现遗漏，请联系 miloukf@riceknow.com。

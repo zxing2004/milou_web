@@ -8,9 +8,9 @@
       <h1>{{ $hero.headline | default .Title }}</h1>
       <p class="lead">{{ $hero.subhead | default .Description }}</p>
       <div class="page-hero__actions">
-        <a class="btn btn--primary" href="{{ if hasPrefix $primary.url "#" }}{{ $primary.url }}{{ else }}{{ $primary.url | relURL }}{{ end }}">{{ $primary.label }}</a>
+        <a class="btn btn--primary" href="{{ if hasPrefix $primary.url "#" }}{{ $primary.url }}{{ else }}{{ partial "url.html" $primary.url }}{{ end }}">{{ $primary.label }}</a>
         {{- with $secondary }}
-        <a class="btn btn--secondary" href="{{ if hasPrefix .url "#" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .label }}</a>
+        <a class="btn btn--secondary" href="{{ if hasPrefix .url "#" }}{{ .url }}{{ else }}{{ partial "url.html" .url }}{{ end }}">{{ .label }}</a>
         {{- end }}
       </div>
     </div>
@@ -19,7 +19,7 @@
       <div class="row"><span>版本</span><b>v{{ site.Params.product.version }}</b></div>
       <div class="row"><span>阶段</span><b>{{ site.Params.beta.label }}</b></div>
       <div class="row"><span>形态</span><b>开源版 / 专业版</b></div>
-      <div class="row"><span>价格</span><b>待定</b></div>
+      <div class="row"><span>价格</span><b>内测 6 折</b></div>
     </div>
     {{- end }}
   </div>

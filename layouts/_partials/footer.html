@@ -2,7 +2,7 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="{{ "/" | relURL }}">
+        <a class="brand" href="{{ partial "url.html" "/" }}">
           {{ partial "logo-mark.html" . }}
           <span class="brand__text">
             <span class="brand__name">{{ site.Params.brand.product }}</span>
@@ -10,18 +10,14 @@
           </span>
         </a>
         <p class="footer__tagline">{{ hugo.Data.product.tagline }}<br>装在你自己的电脑或服务器上。能对话、能执行，敏感操作先问你。</p>
-        <p class="footer__note">
-          {{ site.Params.beta.label }} · 功能与价格可能调整<br>
-          {{ site.Params.legal.entity }} · {{ site.Params.legal.icp }}
-          {{- with site.Params.legal.police }} · {{ . }}{{ end }}
-        </p>
+        <p class="footer__note">{{ site.Params.beta.label }} · 功能与价格可能调整</p>
       </div>
       <div class="footer__cols">
         {{- range hugo.Data.footer.columns }}
         <div class="footer__col">
           <h3>{{ .title }}</h3>
           {{- range .links }}
-          <a href="{{ .url | relURL }}">{{ .name }}</a>
+          <a href="{{ partial "url.html" .url }}">{{ .name }}</a>
           {{- end }}
         </div>
         {{- end }}
@@ -30,9 +26,9 @@
     <div class="footer__bottom">
       <span>© {{ now.Format "2006" }} {{ site.Params.brand.name }} · 内测版 v{{ site.Params.product.version }}</span>
       <span>
-        <a href="{{ "/legal/privacy/" | relURL }}">隐私政策</a> ·
-        <a href="{{ "/legal/terms/" | relURL }}">服务条款</a> ·
-        <a href="{{ "/legal/third-party/" | relURL }}">第三方许可</a>
+        <a href="{{ partial "url.html" "/legal/privacy/" }}">隐私政策</a> ·
+        <a href="{{ partial "url.html" "/legal/terms/" }}">服务条款</a> ·
+        <a href="{{ partial "url.html" "/legal/third-party/" }}">第三方许可</a>
       </span>
     </div>
   </div>

@@ -1,4 +1,4 @@
-version: "3.1"
+version: "0.3.1"
 releaseDate: "2026-12-02"
 stage: "beta"
 stageLabel: "内测中"
@@ -10,7 +10,7 @@ editions:
     description: "适合有技术能力、想跑在自己电脑或服务器上的团队。"
     points:
       - "自行部署，数据留在自己的环境"
-      - "代码开放与许可证以正式发布说明为准"
+      - "Apache-2.0 许可，源码随开源版发布"
       - "社区支持"
     cta: "申请内测"
     url: "/contact/"
@@ -21,10 +21,10 @@ editions:
     points:
       - "团队协作与支持"
       - "具体功能分层以发布说明为准"
-      - "价格待市场调研"
+      - "内测期加入享 6 折"
     cta: "申请内测"
     url: "/contact/"
 pricing:
   status: "tbd"
   label: "价格待定"
-  note: "专业版价格先做市场调研；内测用户优先，不承诺折扣。"
+  note: "内测期加入享 6 折；正式价格发布后按 6 折执行，不叠加其他优惠。"

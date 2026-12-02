@@ -3,7 +3,7 @@ title: "离线包安装"
 description: "内网/弱网环境用 .dewb-hermes 运行时包安装，全程不联网。"
 group: "安装"
 weight: 40
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

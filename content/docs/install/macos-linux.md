@@ -3,7 +3,7 @@ title: "macOS / Linux 源码运行"
 description: "用 Node.js 源码运行工作台：依赖、启动、数据目录与常见问题。"
 group: "安装"
 weight: 30
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

@@ -3,7 +3,7 @@ locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
 defaultContentLanguageInSubdir = false
 title = "米喽数字员工"
-enableRobotsTXT = false
+enableRobotsTXT = true
 timeZone = "Asia/Shanghai"
 disableKinds = ["taxonomy", "term"]
 

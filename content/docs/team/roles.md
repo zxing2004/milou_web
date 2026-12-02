@@ -3,7 +3,7 @@ title: "团队版：组织、权限、审批"
 description: "创建组织、三角色数据范围、任务与审批流转。"
 group: "团队"
 weight: 80
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

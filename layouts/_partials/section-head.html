@@ -6,7 +6,7 @@
   </div>
   {{- with .link }}
   <div class="section-head__link">
-    <a class="btn btn--ghost btn--sm" href="{{ .url | relURL }}">{{ .label }} {{ partial "icon.html" "arrow" }}</a>
+    <a class="btn btn--ghost btn--sm" href="{{ partial "url.html" .url }}">{{ .label }} {{ partial "icon.html" "arrow" }}</a>
   </div>
   {{- end }}
 </div>

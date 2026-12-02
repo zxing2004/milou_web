@@ -3,7 +3,7 @@ title: "数字员工与技能"
 description: "17 个岗位模板、24 个可执行技能、绑定与验收。"
 group: "员工"
 weight: 90
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

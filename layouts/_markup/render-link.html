@@ -1,3 +1,6 @@
-{{- $u := .Destination -}}
-{{- $external := or (strings.HasPrefix $u "http://") (strings.HasPrefix $u "https://") -}}
-<a href="{{ $u | safeURL }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- $dest := .Destination -}}
+{{- if hasPrefix $dest "/" -}}
+  {{- $dest = partial "url.html" $dest -}}
+{{- end -}}
+{{- $external := or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") -}}
+<a href="{{ $dest | safeURL }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

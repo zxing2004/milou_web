@@ -5,8 +5,8 @@
       <p>{{ .lead | default "不用先买一套系统。申请内测后，我们按你的一个真实任务走一遍。" }}</p>
     </div>
     <div class="cta-band__actions">
-      <a class="btn btn--primary btn--lg" href="{{ site.Params.cta.primaryURL | relURL }}">{{ site.Params.cta.primaryLabel }}</a>
-      <a class="btn btn--secondary btn--lg" href="{{ "/editions/" | relURL }}">看版本与订阅</a>
+      <a class="btn btn--primary btn--lg" href="{{ partial "url.html" site.Params.cta.primaryURL }}">{{ site.Params.cta.primaryLabel }}</a>
+      <a class="btn btn--secondary btn--lg" href="{{ partial "url.html" "/editions/" }}">看版本与订阅</a>
     </div>
   </div>
 </section>

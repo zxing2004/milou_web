@@ -3,7 +3,7 @@ title: "连接已有 Hermes"
 description: "不重装底座，填地址与 API Key 直接连接已有 Hermes。"
 group: "安装"
 weight: 60
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

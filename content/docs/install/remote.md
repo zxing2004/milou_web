@@ -3,7 +3,7 @@ title: "远程 Linux 安装与连接"
 description: "用自己的 Linux 服务器跑底座：SSH、部署、隧道、备份与回滚。"
 group: "安装"
 weight: 50
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

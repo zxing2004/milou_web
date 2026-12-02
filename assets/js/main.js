@@ -92,7 +92,7 @@
       e.preventDefault();
       if (!betaForm.reportValidity()) return;
       const data = new FormData(betaForm);
-      const email = betaForm.dataset.email || 'hello@riceknow.com';
+      const email = betaForm.dataset.email || 'miloukf@riceknow.com';
       const lines = [
         `姓名：${data.get('name') || ''}`,
         `公司/团队：${data.get('company') || ''}`,

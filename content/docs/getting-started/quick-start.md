@@ -3,7 +3,7 @@ title: "快速开始"
 description: "从 0 到第一句话：装工作台、装底座、配模型、启动、开聊。"
 group: "开始"
 weight: 10
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

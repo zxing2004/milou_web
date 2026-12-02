@@ -3,7 +3,7 @@ title: "模型服务配置"
 description: "Base URL、模型名、Key，测试连通；也支持本地模型。"
 group: "配置"
 weight: 70
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

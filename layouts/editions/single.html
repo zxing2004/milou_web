@@ -12,10 +12,10 @@
           </div>
           <span class="pill {{ if eq .key "pro" }}pill--beta{{ else }}pill--jade{{ end }}">{{ if eq .key "pro" }}订阅{{ else }}自行部署{{ end }}</span>
         </div>
-        <p class="edition-card__price">{{ if eq .key "pro" }}{{ hugo.Data.product.pricing.label }}{{ else }}按许可证{{ end }}</p>
+        <p class="edition-card__price">{{ if eq .key "pro" }}{{ hugo.Data.product.pricing.label }}{{ else }}Apache-2.0{{ end }}</p>
         <p class="edition-card__note">{{ .description }}</p>
         <ul>{{- range .points }}<li>{{ . }}</li>{{ end }}</ul>
-        <a class="btn {{ if eq .key "pro" }}btn--primary{{ else }}btn--accent{{ end }}" href="{{ .url | relURL }}">{{ .cta }}</a>
+        <a class="btn {{ if eq .key "pro" }}btn--primary{{ else }}btn--accent{{ end }}" href="{{ partial "url.html" .url }}">{{ .cta }}</a>
       </div>
       {{- end }}
     </div>
@@ -25,7 +25,7 @@
 
 <section class="edition-compare">
   <div class="container">
-    {{ partial "section-head.html" (dict "eyebrow" "对比" "title" "先看边界，再看价格。" "lead" "功能分层与许可证还在确认；未定的格子写「以发布说明为准」，不猜。") }}
+    {{ partial "section-head.html" (dict "eyebrow" "对比" "title" "先看边界，再看价格。" "lead" "功能分层还在确认；许可证已定：开源版 Apache-2.0。未定的格子写「以发布说明为准」，不猜。") }}
     <table class="compare">
       <thead><tr><th>项</th><th>开源版</th><th>专业版订阅</th></tr></thead>
       <tbody>
@@ -35,10 +35,11 @@
         <tr><td>IM / OAuth</td><td>以发布说明为准</td><td>以发布说明为准</td></tr>
         <tr><td>支持</td><td>社区</td><td>优先支持</td></tr>
         <tr><td>更新</td><td>自行更新</td><td>订阅更新（以发布说明为准）</td></tr>
-        <tr><td>价格</td><td>按许可证</td><td>订阅制，{{ hugo.Data.product.pricing.label }}</td></tr>
+        <tr><td>许可证</td><td>Apache-2.0</td><td>商业许可（闭源）</td></tr>
+        <tr><td>价格</td><td>免费（自行部署）</td><td>订阅制，{{ hugo.Data.product.pricing.label }}（内测 6 折）</td></tr>
       </tbody>
     </table>
-    <div class="notice notice--info" style="margin-top:18px;">当前内测：申请制、名额有限，功能与价格可能调整；内测用户优先，不承诺折扣。</div>
+    <div class="notice notice--info" style="margin-top:18px;">当前内测：申请制、名额有限；内测期加入享 6 折，正式价格发布后按 6 折执行。</div>
   </div>
 </section>
 

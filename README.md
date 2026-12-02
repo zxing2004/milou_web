@@ -3,7 +3,7 @@
 > 状态：**内测中 · Hugo 内测站已初始化**（本地可运行；未部署）
 > 路径：`/Users/ricead/Documents/Code/web`
 > 域名：`https://milou.riceknow.com/`（DNS 尚未解析）
-> 产品：数字员工工作台 v3.1（de-workbench）
+> 产品：数字员工工作台 v0.3.1（de-workbench，内测预发布）
 > 品牌代号：米喽数字员工（正式英文名待定）
 > 商业形态：**开源版 + 专业版订阅**；价格待市场调研，官网不公开报价
 
@@ -75,8 +75,8 @@ web/
 
 ## 关键约束
 
-- **开源版可写，但不能写「已开源」**：公开仓库 + LICENSE + 第三方声明就绪前，只写「开源版（内测）」；
-- **不写具体价格/折扣**：专业版价格待调研；官网只写「价格待定/内测优先」；
+- **开源版可写，但不能写「已开源」**：许可证已定 Apache-2.0；公开仓库 + LICENSE + 第三方声明就绪前，只写「开源版（内测）」；
+- **价格口径**：不写具体金额；专业版价格待公布，内测期加入享 6 折；
 - **数据边界两层**：工作数据留在本机/客户服务器；推理数据发给客户配置的模型服务；
 - **平台如实**：Windows 10/11 为主力；macOS/Linux 可源码运行，安装包状态以发布说明为准；
 - **IM 渠道如实**：支持 6 个渠道的配置与授权，真实企业账号闭环按平台与文档；
@@ -85,17 +85,40 @@ web/
 
 ## 已知待办
 
-- [ ] 截图仍是 mock，需用真实底座重拍并脱敏；
+- [ ] 暂时使用现有演示截图（mock），后续用真实底座重拍并脱敏；
 - [ ] 联系表单目前是 mailto 回退，需接 `/api/lead`；
-- [ ] 企微活码、公司主体、ICP/公安备案信息待填；
-- [ ] 专业版分层、开源 LICENSE、公开仓库待定；
-- [ ] 价格调研未开始；
-- [ ] 生产部署与 DNS 未接（`milou.riceknow.com` 当前不解析）；
+- [ ] 企微活码已移除（暂不放）；公司主体、ICP/公安备案暂不展示，由负责人后续处理；
+- [ ] 专业版分层待定；开源版许可证已定 Apache-2.0，公开仓库与 LICENSE 待发布；
+- [ ] 价格调研未开始（内测 6 折已定）；
+- [ ] GitHub Pages 发布待推仓（工作流已就绪）；`milou.riceknow.com` 未解析；
 - [ ] Pagefind 文档搜索、Lighthouse/a11y 自动化待接。
 
-## 部署（待接）
+## 部署（GitHub Pages）
 
-计划：预览 `milou-web.pages.dev`，生产境内 OSS + CDN（需确认 `riceknow.com` 备案）。当前未部署。
+站点通过 GitHub Actions 构建并发布到 GitHub Pages，工作流见 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)。
+
+**首次发布：**
+
+1. 在 GitHub 新建仓库（**公开仓库**，免费版 Pages 只支持公开仓库）；
+2. 关联并推送：
+
+   ```bash
+   git remote add origin https://github.com/<用户名>/<仓库名>.git
+   git push -u origin main
+   ```
+
+3. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**；
+4. 推送后 Actions 自动构建，完成后访问 `https://<用户名>.github.io/<仓库名>/`。
+
+若仓库名是 `<用户名>.github.io`，则访问 `https://<用户名>.github.io/`。
+
+**要点：**
+
+- `baseURL` 由 `actions/configure-pages` 自动注入，项目站子路径（`/仓库名/`）无需手改配置；本地 `npm run build` 仍用 `config/_default/hugo.toml` 里的默认域名；
+- 工作流固定 Hugo `0.171.0` + Dart Sass `1.108.2`；版本变动时同步修改 `deploy.yml`；
+- 生成式 `robots.txt` 会跟随部署地址输出正确的 Sitemap；
+- GitHub Pages 不支持 `_redirects` / `_headers`（Netlify 专用），文档分组路径（如 `/docs/install/`）没有落地页会 404，站内链接均指向具体文章，不受影响；
+- 自定义域名（`milou.riceknow.com`）在 Pages 设置里绑定后，需把 `baseURL` 改为该域名，并在 `static/` 放 `CNAME` 文件。
 
 ## 与产品仓的关系
 

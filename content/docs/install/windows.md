@@ -3,7 +3,7 @@ title: "Windows 安装"
 description: "Windows 10/11 的完整安装步骤：检测、三选一、计划确认、事务安装与回滚。"
 group: "安装"
 weight: 20
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

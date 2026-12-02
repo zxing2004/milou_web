@@ -1,0 +1,9 @@
+{{- $u := . | default "" | string -}}
+{{- $basePath := (urls.Parse site.BaseURL).Path -}}
+{{- if or (hasPrefix $u "http://") (hasPrefix $u "https://") (hasPrefix $u "mailto:") (hasPrefix $u "tel:") (hasPrefix $u "#") -}}
+  {{- return $u -}}
+{{- else if and $basePath (ne $basePath "/") (hasPrefix $u $basePath) -}}
+  {{- return $u -}}
+{{- else -}}
+  {{- return (relURL (strings.TrimPrefix "/" $u)) -}}
+{{- end -}}

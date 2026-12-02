@@ -10,7 +10,7 @@
       </h1>
       <p class="hero__lead">{{ $hero.lead }}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="{{ site.Params.cta.primaryURL | relURL }}">{{ site.Params.cta.primaryLabel }}</a>
+        <a class="btn btn--primary btn--lg" href="{{ partial "url.html" site.Params.cta.primaryURL }}">{{ site.Params.cta.primaryLabel }}</a>
         <a class="btn btn--secondary btn--lg" href="#tour">{{ site.Params.cta.secondaryLabel }}</a>
       </div>
       <div class="hero__trust">
@@ -69,7 +69,7 @@
     {{ partial "section-head.html" (dict "eyebrow" "能力" "title" "不是一个聊天框，是一间小公司。" "lead" "数字员工、任务、审批、权限、客户、技能，按小公司的方式拼在一起。" "link" (dict "label" "产品总览" "url" "/product/")) }}
     <div class="feature-grid">
       {{- range hugo.Data.features }}
-      <a class="card reveal" href="{{ .url | relURL }}">
+      <a class="card reveal" href="{{ partial "url.html" .url }}">
         <div class="card__top">
           <span class="card__no">{{ .no }}</span>
           <span class="card__icon">{{ partial "icon.html" .icon }}</span>
@@ -102,17 +102,17 @@
 
 <section class="section home-section--editions" id="editions">
   <div class="container">
-    {{ partial "section-head.html" (dict "eyebrow" "版本" "title" "开源版，还是专业版？" "lead" "想自己掌控环境，选开源版；需要团队协作与支持，选专业版。内测期间价格待定。" "link" (dict "label" "看版本与订阅" "url" "/editions/")) }}
+    {{ partial "section-head.html" (dict "eyebrow" "版本" "title" "开源版，还是专业版？" "lead" "想自己掌控环境，选开源版；需要团队协作与支持，选专业版。内测期间加入享 6 折。" "link" (dict "label" "看版本与订阅" "url" "/editions/")) }}
     <div class="edition-band">
       {{- range hugo.Data.product.editions }}
       <div class="card card--dark reveal">
         <div class="card__head">
           <h3>{{ .name }}</h3>
-          <span class="price">{{ if eq .key "oss" }}自行部署{{ else }}订阅制 · 价格待定{{ end }}</span>
+          <span class="price">{{ if eq .key "oss" }}自行部署{{ else }}订阅制 · 内测 6 折{{ end }}</span>
         </div>
         <p>{{ .description }}</p>
         <ul>{{- range .points }}<li>{{ . }}</li>{{ end }}</ul>
-        <a class="card__link" href="{{ .url | relURL }}">{{ .cta }}</a>
+        <a class="card__link" href="{{ partial "url.html" .url }}">{{ .cta }}</a>
       </div>
       {{- end }}
     </div>
@@ -165,7 +165,7 @@
   <div class="container">
     {{ partial "section-head.html" (dict "eyebrow" "FAQ" "title" "你可能还想问" "lead" "关于安装、数据、版本与价格，先把最常见的说清楚。") }}
     {{ partial "faq.html" (dict "key" "home") }}
-    <p class="small" style="margin-top:18px;color:var(--faint);">还有问题？<a href="{{ "/contact/" | relURL }}">申请内测时一起聊</a>。</p>
+    <p class="small" style="margin-top:18px;color:var(--faint);">还有问题？<a href="{{ partial "url.html" "/contact/" }}">申请内测时一起聊</a>。</p>
   </div>
 </section>
 

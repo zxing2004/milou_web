@@ -3,7 +3,7 @@ title: "数据边界与故障排查"
 description: "数据流、密钥、备份与常见故障。"
 group: "运维"
 weight: 100
-appliesTo: "3.1"
+appliesTo: "0.3.1"
 toc: true
 ---
 

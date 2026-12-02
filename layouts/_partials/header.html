@@ -2,7 +2,7 @@
 {{ partial "beta-bar.html" . }}
 <header class="site-header">
   <div class="container header__inner">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} 首页">
+    <a class="brand" href="{{ partial "url.html" "/" }}" aria-label="{{ site.Title }} 首页">
       {{ partial "logo-mark.html" . }}
       <span class="brand__text">
         <span class="brand__name">{{ site.Params.brand.product }}</span>
@@ -19,27 +19,27 @@
       {{- range site.Menus.main -}}
         {{- if .HasChildren -}}
           <div class="nav__item has-children{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} is-active{{ end }}">
-            <a class="nav__link" href="{{ .URL | relURL }}" aria-expanded="false">
+            <a class="nav__link" href="{{ partial "url.html" .URL }}" aria-expanded="false">
               {{ .Name }} {{ partial "icon.html" "chevron" }}
             </a>
             <div class="nav__dropdown">
               {{- range .Children -}}
-                <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+                <a href="{{ partial "url.html" .URL }}">{{ .Name }}</a>
               {{- end -}}
             </div>
           </div>
         {{- else -}}
           <div class="nav__item{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} is-active{{ end }}">
-            <a class="nav__link" href="{{ .URL | relURL }}">{{ .Name }}</a>
+            <a class="nav__link" href="{{ partial "url.html" .URL }}">{{ .Name }}</a>
           </div>
         {{- end -}}
       {{- end -}}
-      <a class="btn btn--primary nav__mobile-cta" href="{{ site.Params.cta.primaryURL | relURL }}">{{ site.Params.cta.primaryLabel }}</a>
+      <a class="btn btn--primary nav__mobile-cta" href="{{ partial "url.html" site.Params.cta.primaryURL }}">{{ site.Params.cta.primaryLabel }}</a>
     </nav>
 
     <div class="header__actions">
-      <a class="header__search" href="{{ "/search/" | relURL }}" aria-label="搜索">{{ partial "icon.html" "search" }}</a>
-      <a class="btn btn--primary header__cta" href="{{ site.Params.cta.primaryURL | relURL }}">{{ site.Params.cta.primaryLabel }}</a>
+      <a class="header__search" href="{{ partial "url.html" "/search/" }}" aria-label="搜索">{{ partial "icon.html" "search" }}</a>
+      <a class="btn btn--primary header__cta" href="{{ partial "url.html" site.Params.cta.primaryURL }}">{{ site.Params.cta.primaryLabel }}</a>
     </div>
   </div>
 </header>

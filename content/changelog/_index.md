@@ -1,6 +1,6 @@
 ---
 title: "更新日志"
-description: "米喽数字员工的版本更新：v3.1 可信交付、v3.0 团队版与员工技能、v2.0 双运行时。"
+description: "米喽数字员工的版本更新：v0.3.1 可信交付、v0.3.0 团队版与员工技能、v0.2.0 双运行时。"
 type: "changelog"
 eyebrow: "更新日志"
 hero:
