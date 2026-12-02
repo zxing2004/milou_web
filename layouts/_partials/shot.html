@@ -1,0 +1,23 @@
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $caption := .caption | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $sizes := .sizes | default "(min-width: 1024px) 900px, 100vw" -}}
+{{- with resources.Get $src -}}
+  {{- $small := .Resize "720x webp q80" -}}
+  {{- $medium := .Resize "1080x webp q82" -}}
+  {{- $large := .Resize "1440x webp q82" -}}
+  <figure class="shot {{ $class }}">
+    <div class="shot__chrome"><i></i><i></i><i></i><span>DEMO DATA</span></div>
+    <picture>
+      <source srcset="{{ $small.RelPermalink }} 720w, {{ $medium.RelPermalink }} 1080w, {{ $large.RelPermalink }} 1440w" sizes="{{ $sizes }}" type="image/webp">
+      <img src="{{ $medium.RelPermalink }}" width="{{ $medium.Width }}" height="{{ $medium.Height }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }}>
+    </picture>
+    {{- with $caption }}
+    <figcaption>{{ . }}</figcaption>
+    {{- end }}
+  </figure>
+{{- else -}}
+  <div class="notice notice--warn">截图缺失：{{ $src }}</div>
+{{- end -}}

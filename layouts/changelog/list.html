@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="container">
+    <div class="prose">{{ .Content }}</div>
+    <div class="grid grid-2" style="margin-top:32px;">
+      {{- range .Pages.ByWeight }}
+      <article class="card reveal">
+        <div class="card__top"><span class="card__no">v{{ .Params.version }}</span><span class="pill pill--muted">{{ .Date.Format "2006-01-02" }}</span></div>
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Description }}</p>
+        <a class="card__link" href="{{ .RelPermalink }}">查看更新</a>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ partial "cta.html" (dict) }}
+{{ end }}

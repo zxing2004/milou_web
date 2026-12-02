@@ -1,0 +1,28 @@
+baseURL = "https://milou.riceknow.com/"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+defaultContentLanguageInSubdir = false
+title = "米喽数字员工"
+enableRobotsTXT = false
+timeZone = "Asia/Shanghai"
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+  pagerSize = 10
+
+[imaging.webp]
+  quality = 82
+  hint = "photo"
+
+[imaging.avif]
+  quality = 70
+  hint = "photo"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  noClasses = false
+
+[params]
+  description = "米喽数字员工工作台内测中：装在自己的电脑或服务器上，能对话、能执行、敏感操作先审批；开源版自行部署，专业版订阅。"

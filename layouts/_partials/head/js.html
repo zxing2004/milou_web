@@ -1,0 +1,3 @@
+{{- $opts := dict "minify" true "targetPath" "js/main.js" -}}
+{{- $js := resources.Get "js/main.js" | js.Build $opts | fingerprint "sha256" -}}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

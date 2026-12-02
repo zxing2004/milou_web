@@ -1,0 +1,12 @@
+<div class="section-head reveal">
+  <div class="section-head__copy">
+    {{- with .eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end -}}
+    <h2 class="h2">{{ .title }}</h2>
+    {{- with .lead }}<p class="lead">{{ . }}</p>{{ end -}}
+  </div>
+  {{- with .link }}
+  <div class="section-head__link">
+    <a class="btn btn--ghost btn--sm" href="{{ .url | relURL }}">{{ .label }} {{ partial "icon.html" "arrow" }}</a>
+  </div>
+  {{- end }}
+</div>

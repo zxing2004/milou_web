@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="product-body">
+  <div class="container">
+    <article class="prose prose--page">
+      {{ .Content }}
+    </article>
+  </div>
+</section>
+{{ partial "cta.html" (dict "title" "还有问题？" "lead" "申请内测时，把你的场景带上，我们按真实任务聊。") }}
+{{ end }}

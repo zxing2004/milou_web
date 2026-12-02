@@ -1,0 +1,9 @@
+{{- $current := .page -}}
+{{- $docs := where site.RegularPages "Section" "docs" -}}
+{{- $last := "" -}}
+<nav class="docs-nav" aria-label="文档导航">
+  {{- range $docs.ByWeight }}
+    {{- with .Params.group }}{{ if ne . $last }}<div class="docs-nav__label">{{ . }}</div>{{ end }}{{ $last = . }}{{ end -}}
+    <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current.RelPermalink }} class="is-active" aria-current="page"{{ end }}>{{ .Title }}</a>
+  {{- end }}
+</nav>

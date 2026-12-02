@@ -1,0 +1,6 @@
+{{- if site.Params.beta.enabled -}}
+<div class="beta-bar">
+  {{ site.Params.beta.label }} · {{ site.Params.beta.note }}
+  <a href="{{ "/contact/" | relURL }}">申请内测 →</a>
+</div>
+{{- end -}}

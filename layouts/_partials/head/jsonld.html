@@ -1,0 +1,19 @@
+{{- $orgID := printf "%s#organization" site.BaseURL -}}
+{{- $siteID := printf "%s#website" site.BaseURL -}}
+{{- $logo := absURL "images/og-default.png" -}}
+{{- $org := dict "@context" "https://schema.org" "@type" "Organization" "@id" $orgID "name" site.Params.brand.product "url" site.BaseURL "logo" $logo -}}
+{{- $site := dict "@context" "https://schema.org" "@type" "WebSite" "@id" $siteID "name" site.Title "url" site.BaseURL "inLanguage" "zh-CN" "publisher" (dict "@id" $orgID) -}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $site | jsonify | safeJS }}</script>
+{{- if .IsHome }}
+{{- $faqItems := slice -}}
+{{- range hugo.Data.faq.home -}}
+  {{- $faqItems = $faqItems | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
+{{- end -}}
+{{- $app := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" site.Params.brand.product "description" site.Params.description "applicationCategory" "BusinessApplication" "operatingSystem" "Windows, macOS, Linux" "softwareVersion" site.Params.product.version "inLanguage" "zh-CN" "publisher" (dict "@id" $orgID) -}}
+<script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
+{{- if $faqItems }}
+{{- $faq := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $faqItems -}}
+<script type="application/ld+json">{{ $faq | jsonify | safeJS }}</script>
+{{- end }}
+{{- end }}

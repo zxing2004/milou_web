@@ -1,0 +1,32 @@
+- role: "内勤"
+  items:
+    - { name: "收文登记", risk: "L1", output: "登记表" }
+    - { name: "会议纪要", risk: "L1", output: "纪要" }
+    - { name: "用品申领", risk: "L1", output: "申领单" }
+    - { name: "资产查询", risk: "L1", output: "资产清单" }
+    - { name: "来访接待", risk: "L0", output: "接待记录" }
+    - { name: "每日简报", risk: "L1", output: "简报" }
+- role: "行政"
+  items:
+    - { name: "制度查询", risk: "L0", output: "制度摘录" }
+    - { name: "会议协调", risk: "L1", output: "会议安排" }
+    - { name: "合同登记", risk: "L1", output: "合同台账" }
+    - { name: "采购比价", risk: "L2", output: "比价表" }
+    - { name: "档案归档", risk: "L1", output: "归档清单" }
+    - { name: "设施报修", risk: "L1", output: "报修单" }
+- role: "财务"
+  items:
+    - { name: "票据录入", risk: "L2", output: "票据记录" }
+    - { name: "报销预审", risk: "L2", output: "预审结果" }
+    - { name: "对账", risk: "L2", output: "对账单" }
+    - { name: "预算跟踪", risk: "L1", output: "预算表" }
+    - { name: "付款准备", risk: "L3", output: "付款单" }
+    - { name: "凭证归档", risk: "L1", output: "凭证清单" }
+- role: "技术"
+  items:
+    - { name: "需求澄清", risk: "L1", output: "需求说明" }
+    - { name: "代码修改", risk: "L2", output: "变更说明" }
+    - { name: "代码评审", risk: "L1", output: "评审意见" }
+    - { name: "故障排查", risk: "L2", output: "排查记录" }
+    - { name: "发布准备", risk: "L3", output: "发布清单" }
+    - { name: "故障复盘", risk: "L1", output: "复盘报告" }

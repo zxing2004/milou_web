@@ -1,0 +1,2 @@
+{{- $key := .Get "key" | default "home" -}}
+{{ partial "faq.html" (dict "key" $key) }}

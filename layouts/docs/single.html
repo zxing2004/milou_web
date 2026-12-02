@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="docs-page">
+  <div class="container">
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <button class="btn btn--ghost btn--sm docs-sidebar__toggle" type="button" id="docs-menu-toggle" aria-controls="docs-menu" aria-expanded="false">文档目录</button>
+        <div class="docs-sidebar__inner" id="docs-menu">
+          <div class="docs-sidebar__title">文档</div>
+          {{ partial "docs-sidebar.html" (dict "page" .) }}
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <header class="docs-article__head">
+          <div class="docs-article__meta">
+            <span class="pill pill--jade">{{ .Params.group | default "文档" }}</span>
+            <span class="pill pill--muted">适用于 v{{ .Params.appliesTo | default site.Params.product.version }}</span>
+          </div>
+          <h1>{{ .Title }}</h1>
+          {{- with .Description }}<p class="docs-article__desc">{{ . }}</p>{{ end }}
+        </header>
+        <div class="prose">
+          {{ .Content }}
+        </div>
+        <nav class="docs-pager" aria-label="上一篇 / 下一篇">
+          {{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>上一篇</span>{{ .Title }}</a>{{ end }}
+          {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><span>下一篇</span>{{ .Title }}</a>{{ end }}
+        </nav>
+      </article>
+
+      <aside class="docs-toc">
+        {{- if .Params.toc | default true }}
+        <div class="docs-toc__title">本页目录</div>
+        {{ .TableOfContents }}
+        {{- end }}
+      </aside>
+    </div>
+  </div>
+</div>
+{{ end }}

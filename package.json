@@ -1,0 +1,13 @@
+{
+  "name": "milou-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "米喽数字员工官网（Hugo，内测版）",
+  "license": "UNLICENSED",
+  "scripts": {
+    "bootstrap": "bash scripts/bootstrap.sh",
+    "dev": "bash scripts/hugo.sh server -D --disableFastRender",
+    "build": "bash scripts/hugo.sh --gc --minify",
+    "serve": "npm run dev"
+  }
+}

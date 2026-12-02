@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="styleguide">
+  <div class="container">
+    <span class="eyebrow">内部</span>
+    <h1 style="margin-top:12px;">样式指南</h1>
+    <p class="lead" style="margin-top:10px;">Token、按钮、卡片与排版，用于站内验收；不索引。</p>
+
+    <div class="sg-block">
+      <h2>颜色</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#0e1210"></i><span>--dark</span></div>
+        <div class="swatch"><i style="background:#6bd1a8"></i><span>--jade</span></div>
+        <div class="swatch"><i style="background:#146b57"></i><span>--accent</span></div>
+        <div class="swatch"><i style="background:#f3f2ec"></i><span>--paper</span></div>
+        <div class="swatch"><i style="background:#141a16"></i><span>--ink</span></div>
+        <div class="swatch"><i style="background:#e4dfd4"></i><span>--line</span></div>
+      </div>
+    </div>
+
+    <div class="sg-block">
+      <h2>按钮</h2>
+      <div class="sg-row">
+        <a class="btn btn--primary" href="#">申请内测</a>
+        <a class="btn btn--accent" href="#">看版本</a>
+        <a class="btn btn--ghost" href="#">读文档</a>
+        <span class="pill pill--beta"><i></i>内测中</span>
+        <span class="pill pill--jade">开源版</span>
+      </div>
+    </div>
+
+    <div class="sg-block">
+      <h2>排版</h2>
+      <div class="type-samples">
+        <div class="display">你的数字员工，今天上岗。</div>
+        <div class="h2">一件活，从派下去到验完。</div>
+        <p class="lead">装在你自己的电脑或服务器上。能对话、能执行，敏感操作先停下来问你。</p>
+        <p class="small muted">辅助文字 · 12–14px</p>
+      </div>
+    </div>
+
+    <div class="sg-block">
+      <h2>卡片</h2>
+      <div class="grid grid-3">
+        <div class="card"><div class="card__top"><span class="card__no">01</span><span class="card__icon">{{ partial "icon.html" "users" }}</span></div><h3>数字员工</h3><p>按岗位建员工，绑定技能与可见范围。</p></div>
+        <div class="card"><div class="card__top"><span class="card__no">02</span><span class="card__icon">{{ partial "icon.html" "shield" }}</span></div><h3>审批</h3><p>敏感操作先停下来等人。</p></div>
+        <div class="card"><div class="card__top"><span class="card__no">03</span><span class="card__icon">{{ partial "icon.html" "spark" }}</span></div><h3>技能</h3><p>预算、审批、工件三条硬边界。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

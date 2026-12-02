@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="not-found">
+  <div class="container">
+    <div class="code">404</div>
+    <h1>这页不在工作台上。</h1>
+    <p>可能是链接旧了，或者我们把页面挪了位置。去首页、文档或直接申请内测。</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="{{ "/" | relURL }}">回首页</a>
+      <a class="btn btn--ghost" href="{{ "/docs/" | relURL }}">去文档</a>
+      <a class="btn btn--ghost" href="{{ "/contact/" | relURL }}">申请内测</a>
+    </div>
+  </div>
+</section>
+{{ end }}

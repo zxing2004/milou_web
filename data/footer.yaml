@@ -1,0 +1,25 @@
+columns:
+  - title: "产品"
+    links:
+      - { name: "产品总览", url: "/product/" }
+      - { name: "对话与执行", url: "/product/chat/" }
+      - { name: "团队版", url: "/product/team/" }
+      - { name: "员工技能", url: "/product/skills/" }
+      - { name: "版本与订阅", url: "/editions/" }
+  - title: "开始"
+    links:
+      - { name: "安装部署", url: "/install/" }
+      - { name: "快速开始", url: "/docs/getting-started/quick-start/" }
+      - { name: "模型配置", url: "/docs/model/configure/" }
+      - { name: "文档中心", url: "/docs/" }
+  - title: "信任"
+    links:
+      - { name: "安全与边界", url: "/security/" }
+      - { name: "隐私政策", url: "/legal/privacy/" }
+      - { name: "第三方许可", url: "/legal/third-party/" }
+      - { name: "更新日志", url: "/changelog/" }
+  - title: "公司"
+    links:
+      - { name: "关于", url: "/about/" }
+      - { name: "申请内测", url: "/contact/" }
+      - { name: "搜索", url: "/search/" }

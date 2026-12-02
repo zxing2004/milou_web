@@ -1,0 +1,49 @@
+[[main]]
+  name = "产品"
+  pageRef = "/product"
+  identifier = "product"
+  weight = 10
+
+[[main]]
+  name = "产品总览"
+  pageRef = "/product"
+  parent = "product"
+  weight = 1
+
+[[main]]
+  name = "对话与执行"
+  pageRef = "/product/chat"
+  parent = "product"
+  weight = 2
+
+[[main]]
+  name = "团队版"
+  pageRef = "/product/team"
+  parent = "product"
+  weight = 3
+
+[[main]]
+  name = "员工技能"
+  pageRef = "/product/skills"
+  parent = "product"
+  weight = 4
+
+[[main]]
+  name = "版本与订阅"
+  pageRef = "/editions"
+  weight = 20
+
+[[main]]
+  name = "安装部署"
+  pageRef = "/install"
+  weight = 30
+
+[[main]]
+  name = "安全"
+  pageRef = "/security"
+  weight = 40
+
+[[main]]
+  name = "文档"
+  pageRef = "/docs"
+  weight = 50

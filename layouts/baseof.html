@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  {{ partial "head/meta.html" . }}
+  {{ partial "head/css.html" . }}
+  {{ partial "head/jsonld.html" . }}
+  {{ partial "analytics.html" . }}
+</head>
+<body class="{{ if .IsHome }}is-home{{ else }}page-{{ .Section }}{{ end }}">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "head/js.html" . }}
+</body>
+</html>

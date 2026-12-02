@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section" style="padding-top:0;background:var(--paper);">
+  <div class="container">
+    <div class="edition-grid">
+      {{- range hugo.Data.product.editions }}
+      <div class="edition-card{{ if eq .key "pro" }} edition-card--pro{{ end }} reveal">
+        <div class="edition-card__head">
+          <div>
+            <h2>{{ .name }}</h2>
+            <p class="edition-card__tag">{{ .tagline }}</p>
+          </div>
+          <span class="pill {{ if eq .key "pro" }}pill--beta{{ else }}pill--jade{{ end }}">{{ if eq .key "pro" }}订阅{{ else }}自行部署{{ end }}</span>
+        </div>
+        <p class="edition-card__price">{{ if eq .key "pro" }}{{ hugo.Data.product.pricing.label }}{{ else }}按许可证{{ end }}</p>
+        <p class="edition-card__note">{{ .description }}</p>
+        <ul>{{- range .points }}<li>{{ . }}</li>{{ end }}</ul>
+        <a class="btn {{ if eq .key "pro" }}btn--primary{{ else }}btn--accent{{ end }}" href="{{ .url | relURL }}">{{ .cta }}</a>
+      </div>
+      {{- end }}
+    </div>
+    <p class="small" style="margin-top:16px;color:var(--faint);">{{ hugo.Data.product.pricing.note }}</p>
+  </div>
+</section>
+
+<section class="edition-compare">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "对比" "title" "先看边界，再看价格。" "lead" "功能分层与许可证还在确认；未定的格子写「以发布说明为准」，不猜。") }}
+    <table class="compare">
+      <thead><tr><th>项</th><th>开源版</th><th>专业版订阅</th></tr></thead>
+      <tbody>
+        <tr><td>部署</td><td>自行部署</td><td>自行部署 + 交付支持（以发布说明为准）</td></tr>
+        <tr><td>团队协作</td><td>以发布说明为准</td><td>以发布说明为准</td></tr>
+        <tr><td>审计与导出</td><td>以发布说明为准</td><td>以发布说明为准</td></tr>
+        <tr><td>IM / OAuth</td><td>以发布说明为准</td><td>以发布说明为准</td></tr>
+        <tr><td>支持</td><td>社区</td><td>优先支持</td></tr>
+        <tr><td>更新</td><td>自行更新</td><td>订阅更新（以发布说明为准）</td></tr>
+        <tr><td>价格</td><td>按许可证</td><td>订阅制，{{ hugo.Data.product.pricing.label }}</td></tr>
+      </tbody>
+    </table>
+    <div class="notice notice--info" style="margin-top:18px;">当前内测：申请制、名额有限，功能与价格可能调整；内测用户优先，不承诺折扣。</div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--paper-2);">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "FAQ" "title" "版本与价格，常见问题" "lead" "") }}
+    {{ partial "faq.html" (dict "key" "editions") }}
+  </div>
+</section>
+{{ partial "cta.html" (dict "title" "不确定选哪个？先聊你的场景。" "lead" "内测申请时，带上你最想交出去的那件活。") }}
+{{ end }}

@@ -1,0 +1,44 @@
+[brand]
+  name = "米喽"
+  product = "米喽数字员工"
+  descriptor = "MILOU DIGITAL WORKFORCE"
+  domain = "milou.riceknow.com"
+
+[product]
+  version = "3.1"
+  releaseDate = "2026-12-02"
+  stage = "beta"
+  stageLabel = "内测中"
+
+[beta]
+  enabled = true
+  label = "内测中"
+  note = "名额有限 · 功能与价格可能调整"
+
+[cta]
+  primaryLabel = "申请内测"
+  primaryURL = "/contact/"
+  secondaryLabel = "看它怎么干活"
+  secondaryURL = "/#tour"
+
+[editions]
+  pricing = "价格待定"
+  note = "专业版价格先做市场调研；内测用户优先，不承诺折扣。"
+
+[contact]
+  email = "hello@riceknow.com"
+  wechat = "企业微信活码待替换"
+  formAction = ""
+
+[analytics]
+  umamiSrc = ""
+  umamiID = ""
+
+[seo]
+  defaultOG = "/images/og-default.png"
+  defaultOGAlt = "米喽数字员工：你的数字员工，今天上岗。"
+
+[legal]
+  entity = "公司主体待填"
+  icp = "ICP 备案号待填"
+  police = ""

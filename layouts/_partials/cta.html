@@ -1,0 +1,12 @@
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <h2>{{ .title | default "先让它干一件真活。" }}</h2>
+      <p>{{ .lead | default "不用先买一套系统。申请内测后，我们按你的一个真实任务走一遍。" }}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--primary btn--lg" href="{{ site.Params.cta.primaryURL | relURL }}">{{ site.Params.cta.primaryLabel }}</a>
+      <a class="btn btn--secondary btn--lg" href="{{ "/editions/" | relURL }}">看版本与订阅</a>
+    </div>
+  </div>
+</section>

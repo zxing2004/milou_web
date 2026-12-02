@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="search-page">
+  <div class="container">
+    <span class="eyebrow">搜索</span>
+    <h1 style="margin-top:14px;font-size:clamp(2rem,4vw,2.8rem);">搜站内内容</h1>
+    <p class="lead" style="max-width:620px;margin-top:10px;">先做静态过滤：按标题、描述和正文片段找页面。文档搜索后续可接 Pagefind。</p>
+    <div class="search-box" style="margin-top:26px;">
+      <label for="search-input" class="small" style="display:block;margin-bottom:8px;color:var(--muted);">输入关键词</label>
+      <input id="search-input" type="search" placeholder="例如：安装、审批、OpenAI、开源版" autocomplete="off">
+      <div class="search-count" id="search-count"></div>
+    </div>
+    <div class="search-list">
+      {{- range where site.RegularPages "Params.noindex" "ne" true }}
+      {{- if not (in (slice "search" "styleguide") .Section) }}
+      <div class="search-item" data-search="{{ .Title }} {{ .Description }} {{ .Plain | truncate 220 }}">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <p>{{ .Description | default (.Plain | truncate 110) }}</p>
+      </div>
+      {{- end }}
+      {{- end }}
+    </div>
+    <div class="search-empty" id="search-empty">没有找到。换个词，或去 <a href="{{ "/docs/" | relURL }}">文档中心</a>。</div>
+  </div>
+</section>
+{{ end }}

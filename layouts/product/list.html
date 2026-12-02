@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="product-body">
+  <div class="container product-body__inner">
+    <article class="prose">{{ .Content }}</article>
+    <aside class="product-aside">
+      <div class="card">
+        <h3>内测中</h3>
+        <p>申请制，名额有限；功能与价格可能调整。</p>
+        <a class="btn btn--primary" href="{{ "/contact/" | relURL }}">申请内测</a>
+      </div>
+      <div class="card">
+        <h3>版本</h3>
+        <p>开源版自行部署；专业版订阅面向团队协作与支持，价格待定。</p>
+        <a class="btn btn--ghost btn--sm" href="{{ "/editions/" | relURL }}">看版本与订阅</a>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section" style="padding-top:0;background:var(--paper);">
+  <div class="container">
+    <h2 class="h2" style="margin-bottom:24px;">按主题继续看</h2>
+    <div class="product-children">
+      {{- range .Pages.ByWeight }}
+      <a class="product-child reveal" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Description }}</p>
+        <span>查看 →</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ partial "cta.html" (dict) }}
+{{ end }}

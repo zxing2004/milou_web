@@ -1,0 +1,11 @@
+{{- $key := .key | default "home" -}}
+{{- with index hugo.Data.faq $key }}
+<div class="faq reveal">
+  {{- range . }}
+  <details>
+    <summary>{{ .q }}</summary>
+    <div class="faq__a">{{ .a }}</div>
+  </details>
+  {{- end }}
+</div>
+{{- end }}

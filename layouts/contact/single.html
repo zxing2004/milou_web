@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section" style="background:var(--paper-2);">
+  <div class="container contact-grid">
+    <div>
+      <form class="form" id="beta-form" data-email="{{ site.Params.contact.email }}">
+        <div class="form__row">
+          <div class="form__field"><label for="name">姓名 <span class="req">*</span></label><input id="name" name="name" required autocomplete="name"></div>
+          <div class="form__field"><label for="company">公司/团队 <span class="req">*</span></label><input id="company" name="company" required placeholder="没有公司写「个人」"></div>
+        </div>
+        <div class="form__row">
+          <div class="form__field"><label for="role">角色</label><select id="role" name="role"><option>老板</option><option>主管</option><option>员工</option><option>其他</option></select></div>
+          <div class="form__field"><label for="size">团队规模</label><select id="size" name="size"><option>1 人</option><option>2–10 人</option><option>11–50 人</option><option>50+</option></select></div>
+        </div>
+        <div class="form__row">
+          <div class="form__field"><label for="edition">想用的版本</label><select id="edition" name="edition"><option>不确定</option><option>开源版</option><option>专业版</option></select></div>
+          <div class="form__field"><label for="env">部署环境</label><select id="env" name="env"><option>还没定</option><option>Windows</option><option>macOS</option><option>Linux</option><option>自有服务器</option></select></div>
+        </div>
+        <div class="form__field"><label for="contact">联系方式 <span class="req">*</span></label><input id="contact" name="contact" required placeholder="微信 / 手机 / 邮箱，任选"></div>
+        <div class="form__field"><label for="task">最想解决的活</label><textarea id="task" name="task" placeholder="一句话即可，例如：每天整理客户询盘、做报销预审"></textarea></div>
+        <label class="form__check"><input type="checkbox" name="consent" required> 我同意米喽使用以上信息联系我，仅用于内测与演示安排；详见<a href="{{ "/legal/privacy/" | relURL }}">隐私政策</a>。</label>
+        <p class="form__hint">当前为内测申请：提交会打开你的邮件客户端；接口接入后改为直接提交。也可以直接发邮件到 {{ site.Params.contact.email }}。</p>
+        <div class="form__status" id="beta-form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn--primary btn--lg" type="submit">提交内测申请</button>
+      </form>
+    </div>
+    <aside>
+      <div class="contact-card">
+        <h3>提交之后</h3>
+        <div class="contact-list">
+          <div><span>回复</span><b>工作日 24 小时内（待确认）</b></div>
+          <div><span>方式</span><b>按你的场景判断开源版/专业版</b></div>
+          <div><span>下一步</span><b>合适就发内测邀请与安装文档</b></div>
+          <div><span>不合适</span><b>直接说，不推销</b></div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>企业微信</h3>
+        <p>{{ site.Params.contact.wechat }}；二维码上线前替换为活码。</p>
+        <div class="qr-box">企微活码占位<br>上线前替换</div>
+      </div>
+      <div class="contact-card">
+        <h3>直接联系</h3>
+        <div class="contact-list">
+          <div><span>邮箱</span><b><a href="mailto:{{ site.Params.contact.email }}">{{ site.Params.contact.email }}</a></b></div>
+          <div><span>域名</span><b>{{ site.Params.brand.domain }}</b></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{{ end }}

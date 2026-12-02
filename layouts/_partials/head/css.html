@@ -1,0 +1,3 @@
+{{- $opts := dict "transpiler" "dartsass" "targetPath" "css/main.css" "outputStyle" "compressed" -}}
+{{- $css := resources.Get "scss/main.scss" | css.Sass $opts | fingerprint "sha256" -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

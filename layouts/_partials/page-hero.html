@@ -1,0 +1,26 @@
+{{- $hero := .Params.hero | default dict -}}
+{{- $primary := $hero.primary | default (dict "label" site.Params.cta.primaryLabel "url" site.Params.cta.primaryURL) -}}
+{{- $secondary := $hero.secondary | default (dict "label" site.Params.cta.secondaryLabel "url" site.Params.cta.secondaryURL) -}}
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <div class="page-hero__copy">
+      <span class="eyebrow">{{ .Params.eyebrow | default .Title }}</span>
+      <h1>{{ $hero.headline | default .Title }}</h1>
+      <p class="lead">{{ $hero.subhead | default .Description }}</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="{{ if hasPrefix $primary.url "#" }}{{ $primary.url }}{{ else }}{{ $primary.url | relURL }}{{ end }}">{{ $primary.label }}</a>
+        {{- with $secondary }}
+        <a class="btn btn--secondary" href="{{ if hasPrefix .url "#" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .label }}</a>
+        {{- end }}
+      </div>
+    </div>
+    {{- if not .Params.hideMeta }}
+    <div class="page-hero__meta" aria-label="产品信息">
+      <div class="row"><span>版本</span><b>v{{ site.Params.product.version }}</b></div>
+      <div class="row"><span>阶段</span><b>{{ site.Params.beta.label }}</b></div>
+      <div class="row"><span>形态</span><b>开源版 / 专业版</b></div>
+      <div class="row"><span>价格</span><b>待定</b></div>
+    </div>
+    {{- end }}
+  </div>
+</section>

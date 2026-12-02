@@ -1,0 +1,26 @@
+# Hugo
+.tools/
+public/
+resources/
+.hugo_build.lock
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tests / screenshots
+test-results/
+playwright-report/
+.cache/
+
+# Env / local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Local scratch
+tmp/

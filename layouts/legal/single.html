@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="section" style="background:var(--paper-2);">
+  <div class="container" style="max-width:900px;">
+    {{ partial "breadcrumbs.html" . }}
+    <article class="prose" style="margin-top:28px;">
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Description }}</p>
+      {{ .Content }}
+    </article>
+  </div>
+</section>
+{{ end }}

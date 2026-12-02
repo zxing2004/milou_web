@@ -1,0 +1,173 @@
+{{ define "main" }}
+{{- $hero := .Params.hero -}}
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="hero__badge"><i></i>{{ site.Params.beta.label }} · {{ $hero.eyebrow }}</span>
+      <h1 class="display">
+        <span class="line">{{ $hero.line1 }}</span>
+        <span class="line grad">{{ $hero.line2 }}</span>
+      </h1>
+      <p class="hero__lead">{{ $hero.lead }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="{{ site.Params.cta.primaryURL | relURL }}">{{ site.Params.cta.primaryLabel }}</a>
+        <a class="btn btn--secondary btn--lg" href="#tour">{{ site.Params.cta.secondaryLabel }}</a>
+      </div>
+      <div class="hero__trust">
+        {{- range $hero.trust }}<span>{{ . }}</span>{{ end }}
+      </div>
+      <p class="hero__version">{{ $hero.versionLine }}</p>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__orbit" aria-hidden="true"></div>
+      <div class="hero__orbit hero__orbit--2" aria-hidden="true"></div>
+      {{ partial "shot.html" (dict "src" "images/shots/home.png" "alt" "米喽数字员工工作台：老板首页，显示任务、审批与数字员工" "caption" "演示数据 · 工作台首页" "loading" "eager" "sizes" "(min-width: 1024px) 560px, 100vw") }}
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--pain" id="why">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "为什么是现在" "title" "AI 工具很多，能把活干完的很少。" "lead" "会聊天的工具已经够多了。小公司缺的是：能把一件活接过去、按规矩干完、还能验收的数字同事。") }}
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card__top"><span class="card__no">01</span></div>
+        <h3>会聊，不会做</h3>
+        <p>写方案、出主意很热闹；一到查资料、改文件、跑流程，还是得人来。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__top"><span class="card__no">02</span></div>
+        <h3>敢答，不敢担</h3>
+        <p>让它碰钱、碰客户、碰生产环境，没人敢直接放行。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__top"><span class="card__no">03</span></div>
+        <h3>能用，不敢信</h3>
+        <p>数据在谁的云上、模型看了什么、出了事怎么查，说不清楚。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--tour" id="tour">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "闭环" "title" "一件活，从派下去到验完，都在一个地方。" "lead" "不是问一句答一句，而是有任务、有执行、有审批、有验收。" "link" (dict "label" "看完整闭环" "url" "/product/chat/")) }}
+    <div class="tour__grid">
+      <div class="tour__item reveal"><span class="no">01</span><h3>派活</h3><p>写清目标、截止、交给谁；可以指派数字员工。</p></div>
+      <div class="tour__item reveal"><span class="no">02</span><h3>执行</h3><p>流式输出、工具调用、进度与用量都看得见；长任务可停。</p></div>
+      <div class="tour__item reveal"><span class="no">03</span><h3>审批</h3><p>敏感操作停下来，选「这一次 / 这个会话 / 以后都允许 / 拒绝」。</p></div>
+      <div class="tour__item reveal"><span class="no">04</span><h3>验收</h3><p>提交结果与工件，主管验收；通过才算完成，退回就继续。</p></div>
+    </div>
+    <div class="tour__shot reveal">
+      {{ partial "shot.html" (dict "src" "images/shots/chat.png" "alt" "对话界面：左侧员工花名册，右侧流式回复与工具调用" "caption" "演示数据 · 对话与执行" "sizes" "(min-width: 1024px) 960px, 100vw") }}
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--features" id="features">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "能力" "title" "不是一个聊天框，是一间小公司。" "lead" "数字员工、任务、审批、权限、客户、技能，按小公司的方式拼在一起。" "link" (dict "label" "产品总览" "url" "/product/")) }}
+    <div class="feature-grid">
+      {{- range hugo.Data.features }}
+      <a class="card reveal" href="{{ .url | relURL }}">
+        <div class="card__top">
+          <span class="card__no">{{ .no }}</span>
+          <span class="card__icon">{{ partial "icon.html" .icon }}</span>
+        </div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .summary }}</p>
+        <span class="card__link">了解详情</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--roles" id="roles">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "团队版" "title" "老板看全局，主管看部门，员工看自己的活。" "lead" "不是把所有人的数据摊给所有人；权限在后端，不在前端隐藏。" "link" (dict "label" "读团队版" "url" "/product/team/")) }}
+    <div class="roles">
+      {{- range hugo.Data.roles }}
+      <div class="role reveal">
+        <div class="role__head"><span class="role__badge">{{ if eq .key "owner" }}老{{ else if eq .key "manager" }}管{{ else }}员{{ end }}</span><h3>{{ .name }}</h3></div>
+        <dl>
+          <div><dt>能看到</dt><dd>{{ .scope }}</dd></div>
+          <div><dt>能做什么</dt><dd>{{ .can }}</dd></div>
+        </dl>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--editions" id="editions">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "版本" "title" "开源版，还是专业版？" "lead" "想自己掌控环境，选开源版；需要团队协作与支持，选专业版。内测期间价格待定。" "link" (dict "label" "看版本与订阅" "url" "/editions/")) }}
+    <div class="edition-band">
+      {{- range hugo.Data.product.editions }}
+      <div class="card card--dark reveal">
+        <div class="card__head">
+          <h3>{{ .name }}</h3>
+          <span class="price">{{ if eq .key "oss" }}自行部署{{ else }}订阅制 · 价格待定{{ end }}</span>
+        </div>
+        <p>{{ .description }}</p>
+        <ul>{{- range .points }}<li>{{ . }}</li>{{ end }}</ul>
+        <a class="card__link" href="{{ .url | relURL }}">{{ .cta }}</a>
+      </div>
+      {{- end }}
+    </div>
+    <p class="small" style="margin-top:18px;color:#7f8d84;">{{ hugo.Data.product.pricing.note }}</p>
+  </div>
+</section>
+
+<section class="section home-section--deploy" id="deploy">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "部署" "title" "装在哪，你说了算。" "lead" "本机、自有云服务器、客户内网，三种形态；同一套工作台。" "link" (dict "label" "读安装文档" "url" "/install/")) }}
+    <div class="deploy-grid">
+      <div class="deploy-card reveal"><span class="deploy-card__tag">单机版</span><h3>跑在自己的电脑上</h3><p>工作台和底座都在你的电脑。数据留在本机，适合个人和小团队。</p></div>
+      <div class="deploy-card reveal"><span class="deploy-card__tag">单机 + 自有云</span><h3>敏感数据本地，任务云上常驻</h3><p>本机管敏感数据，云上跑 7×24 定时任务与 IM；一个工作台随时切换。</p></div>
+      <div class="deploy-card reveal"><span class="deploy-card__tag">内网服务器</span><h3>整套放进公司内网</h3><p>团队浏览器访问；需要按文档配 HTTPS、防火墙和备份，不要直接暴露公网。</p></div>
+    </div>
+    <div class="deploy-flow reveal">
+      <b>检测这台电脑</b><i>→</i><b>在线 / 离线 / 远程 Linux</b><i>→</i><b>确认计划</b><i>→</i><b>安装并校验版本</b><i>→</i><b>失败自动回滚</b>
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--boundary" id="security">
+  <div class="container boundary-section">
+    {{ partial "section-head.html" (dict "eyebrow" "边界" "title" "把 AI 当同事，先把边界说清楚。" "lead" "比「安全可靠」更有用的是：数据去哪、谁在什么时候能做什么。" "link" (dict "label" "读安全与边界" "url" "/security/")) }}
+    <div class="boundary">
+      <div class="boundary__col reveal">
+        <h3>工作数据</h3>
+        <p>台账、审批、会话记录、附件——留在你的电脑或你的服务器。</p>
+      </div>
+      <div class="boundary__col reveal">
+        <h3>推理数据</h3>
+        <p>对话与附件中必要的部分——发给你配置的模型服务。接本地模型才可做到全链路不出机器。</p>
+      </div>
+    </div>
+    <div class="boundary__note reveal">默认只听 <code>127.0.0.1</code>；API Key 不下发浏览器；敏感操作先停下来等人。</div>
+  </div>
+</section>
+
+<section class="home-section--stats">
+  <div class="container">
+    <div class="stats-band">
+      {{- range hugo.Data.stats }}
+      <div class="stat"><div class="stat__value">{{ .value }}</div><div class="stat__label">{{ .label }}</div><div class="stat__note">{{ .note }}</div></div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section home-section--faq" id="faq">
+  <div class="container">
+    {{ partial "section-head.html" (dict "eyebrow" "FAQ" "title" "你可能还想问" "lead" "关于安装、数据、版本与价格，先把最常见的说清楚。") }}
+    {{ partial "faq.html" (dict "key" "home") }}
+    <p class="small" style="margin-top:18px;color:var(--faint);">还有问题？<a href="{{ "/contact/" | relURL }}">申请内测时一起聊</a>。</p>
+  </div>
+</section>
+
+{{ partial "cta.html" (dict) }}
+{{ end }}
