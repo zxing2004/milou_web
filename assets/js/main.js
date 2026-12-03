@@ -85,37 +85,6 @@
     pre.appendChild(btn);
   });
 
-  // Beta form: mailto fallback until API is connected
-  const betaForm = $('#beta-form');
-  if (betaForm) {
-    betaForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!betaForm.reportValidity()) return;
-      const data = new FormData(betaForm);
-      const email = betaForm.dataset.email || 'miloukf@riceknow.com';
-      const lines = [
-        `姓名：${data.get('name') || ''}`,
-        `公司/团队：${data.get('company') || ''}`,
-        `角色：${data.get('role') || ''}`,
-        `团队规模：${data.get('size') || ''}`,
-        `想用的版本：${data.get('edition') || ''}`,
-        `部署环境：${data.get('env') || ''}`,
-        `联系方式：${data.get('contact') || ''}`,
-        '',
-        '最想解决的活：',
-        `${data.get('task') || ''}`
-      ];
-      const subject = `内测申请：${data.get('company') || data.get('name') || '米喽数字员工'}`;
-      const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      window.location.href = href;
-      const status = $('#beta-form-status');
-      if (status) {
-        status.textContent = '已打开邮件客户端；如果没有反应，请直接发邮件到 ' + email + '。';
-        status.className = 'form__status is-visible is-ok';
-      }
-    });
-  }
-
   // Docs sidebar on mobile
   const docsToggle = $('#docs-menu-toggle');
   const docsMenu = $('#docs-menu');

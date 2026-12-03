@@ -14,7 +14,8 @@ weight: 30
 - Inter：SIL Open Font License；
 - JetBrains Mono：SIL Open Font License；
 - 图标：本站自制或使用 ISC/MIT 许可图标，逐个登记；
-- 统计：Umami（自建，当前未启用）。
+- 统计：Umami（自建，当前未启用）；
+- 金数据：官网内测申请表的托管与数据收集，提交信息按其服务条款处理。
 
 ## 说明
 

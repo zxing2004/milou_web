@@ -41,7 +41,7 @@ npm run build               # 输出 public/
 - **版本页**：开源版 vs 专业版订阅，功能分层未定处写「以发布说明为准」；
 - **文档**：10 篇可读文档，带侧栏/TOC/上下一篇；
 - **搜索**：静态关键词过滤（`/search/`），后续可接 Pagefind；
-- **转化**：内测申请表（当前 mailto 回退，接口待接）、企微活码占位；
+- **转化**：内测申请表（金数据嵌入，后台查看提交）、邮箱联系；
 - **SEO**：title/description/canonical/OG/JSON-LD/sitemap/robots；
 - **响应式**：桌面/平板/手机，移动导航与文档目录可展开。
 
@@ -54,9 +54,10 @@ web/
 ├── data/                   功能、角色、技能、FAQ、版本、页脚
 ├── layouts/                自研主题模板、partials、shortcodes
 ├── assets/scss/            Token、布局、组件、页面、文档样式
-├── assets/js/              导航、复制、表单回退、搜索过滤
+├── assets/js/              导航、复制、搜索过滤
 ├── assets/images/shots/    产品截图（当前为演示/mock）
-├── static/                 favicon、OG、robots
+├── static/                 favicon、OG 图、_headers/_redirects
+├── .github/workflows/      GitHub Pages 部署
 ├── scripts/                hugo 包装、bootstrap
 ├── docs/                   计划、内容规划、产品资料包
 ├── package.json            站点脚本
@@ -86,7 +87,7 @@ web/
 ## 已知待办
 
 - [ ] 暂时使用现有演示截图（mock），后续用真实底座重拍并脱敏；
-- [ ] 联系表单目前是 mailto 回退，需接 `/api/lead`；
+- [x] 联系表单已接金数据（iframe 嵌入，提交在平台后台查看）；
 - [ ] 企微活码已移除（暂不放）；公司主体、ICP/公安备案暂不展示，由负责人后续处理；
 - [ ] 专业版分层待定；开源版许可证已定 Apache-2.0，公开仓库与 LICENSE 待发布；
 - [ ] 价格调研未开始（内测 6 折已定）；
