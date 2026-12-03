@@ -119,7 +119,7 @@ web/
 - 工作流固定 Hugo `0.171.0` + Node `24` + Dart Sass `1.108.2`；版本变动时同步修改 `deploy.yml`；
 - 生成式 `robots.txt` 会跟随部署地址输出正确的 Sitemap；
 - GitHub Pages 不支持 `_redirects` / `_headers`（Netlify 专用），文档分组路径（如 `/docs/install/`）没有落地页会 404，站内链接均指向具体文章，不受影响；
-- 自定义域名（`milou.riceknow.com`）在 Pages 设置里绑定后，需把 `baseURL` 改为该域名，并在 `static/` 放 `CNAME` 文件。
+- 自定义域名（`milou.riceknow.com`）在 **Settings → Pages** 里配置；用 Actions 发布时仓库里的 `CNAME` 文件会被忽略、也不需要，DNS 用 CNAME 指向 `<用户名>.github.io` 即可；
 
 ## 与产品仓的关系
 
