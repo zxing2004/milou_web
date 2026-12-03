@@ -1,5 +1,33 @@
-{{- with site.Params.analytics.umamiSrc -}}
-  {{- if site.Params.analytics.umamiID }}
-    <script defer src="{{ . }}" data-website-id="{{ site.Params.analytics.umamiID }}"></script>
+{{- /*
+  Umami 统计脚本 · 按官方文档生成
+
+  文档：https://docs.umami.is/docs/collect-data
+        https://docs.umami.is/docs/tracker-configuration
+
+  所有开关都来自 config/_default/params.toml 的 [analytics] 段；
+  留空或 false 的属性不会输出，脚本因此保持最小化。
+*/ -}}
+{{- with site.Params.analytics }}
+  {{- if and .umamiSrc .umamiID }}
+    {{- $attrs := slice
+      (printf `src="%s"` .umamiSrc)
+      (printf `data-website-id="%s"` .umamiID)
+    }}
+    {{- with .umamiHostURL }}{{ $attrs = $attrs | append (printf `data-host-url="%s"` .) }}{{ end }}
+    {{- with .umamiDomains }}{{ $attrs = $attrs | append (printf `data-domains="%s"` .) }}{{ end }}
+    {{- with .umamiTag }}{{ $attrs = $attrs | append (printf `data-tag="%s"` .) }}{{ end }}
+    {{- with .umamiBeforeSend }}{{ $attrs = $attrs | append (printf `data-before-send="%s"` .) }}{{ end }}
+    {{- if isset . "umamiAutoTrack" }}{{ $attrs = $attrs | append (printf `data-auto-track="%t"` .umamiAutoTrack) }}{{ end }}
+    {{- if isset . "umamiAutoPageview" }}{{ $attrs = $attrs | append (printf `data-auto-pageview="%t"` .umamiAutoPageview) }}{{ end }}
+    {{- if .umamiExcludeSearch }}{{ $attrs = $attrs | append `data-exclude-search="true"` }}{{ end }}
+    {{- if .umamiExcludeHash }}{{ $attrs = $attrs | append `data-exclude-hash="true"` }}{{ end }}
+    {{- if .umamiDoNotTrack }}{{ $attrs = $attrs | append `data-do-not-track="true"` }}{{ end }}
+    {{- if .umamiPerformance }}{{ $attrs = $attrs | append `data-performance="true"` }}{{ end }}
+    {{- if .umamiErrors }}
+      {{- $attrs = $attrs | append `data-errors="true"` }}
+      {{- with (or .umamiRelease site.Params.product.version) }}{{ $attrs = $attrs | append (printf `data-release="%s"` .) }}{{ end }}
+      {{- with .umamiEnvironment }}{{ $attrs = $attrs | append (printf `data-environment="%s"` .) }}{{ end }}
+    {{- end }}
+    <script defer {{ delimit $attrs " " | safeHTMLAttr }}></script>
   {{- end }}
 {{- end }}

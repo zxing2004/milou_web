@@ -30,8 +30,29 @@
   formUrl = "https://w8wpkvvw.jsjform.com/f/a0d04I"
 
 [analytics]
-  umamiSrc = ""
-  umamiID = ""
+  # Umami v3 · 接入方式见 https://docs.umami.is/docs/collect-data
+  # 各开关对应 https://docs.umami.is/docs/tracker-configuration 中的 data-* 属性
+  umamiSrc = "https://cloud.umami.is/script.js"
+  umamiID = "0f148696-6e68-484d-aa2f-1fefb02423a2"
+
+  # 自建 Umami 时填站点地址（如 https://stats.milou.riceknow.com）；留空即上报到脚本同源
+  umamiHostURL = ""
+
+  # 只在正式域名统计，避免本地预览与分叉部署污染数据（逗号分隔，匹配 hostname）
+  umamiDomains = "milou.riceknow.com"
+
+  # A/B 或渠道分组，留空不输出
+  umamiTag = ""
+
+  # 隐私：不采集搜索参数与锚点，并尊重浏览器的 Do Not Track
+  umamiExcludeSearch = true
+  umamiExcludeHash = true
+  umamiDoNotTrack = true
+
+  # 可选增强：Core Web Vitals；JS 错误上报（error 需服务端支持，默认关闭）
+  umamiPerformance = true
+  umamiErrors = false
+  umamiEnvironment = "production"
 
 [seo]
   defaultOG = "/images/og-default.png"
